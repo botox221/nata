@@ -1,0 +1,271 @@
+<!DOCTYPE html> <html lang="es"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Natación y Gimnasia 🏉 | Rugby - Tucumán</title> <style> * { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+font-family: 'Segoe UI', Tahoma, sans-serif;
+background: #f5f6fa;
+color: #1f2937;
+}
+
+/* ===== NAVBAR ===== */
+nav {
+position: sticky;
+top: 0;
+background: #14213d;
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 14px 40px;
+z-index: 100;
+box-shadow: 0 2px 12px rgba(0,0,0,0.35);
+}
+nav .logo { color: #fff; font-size: 1.35rem; font-weight: bold; }
+nav .logo span { color: #e63946; }
+nav ul { display: flex; list-style: none; gap: 22px; }
+nav a { color: #dbe4f0; text-decoration: none; font-weight: 500; transition: color .2s; }
+nav a:hover { color: #fca311; }
+
+/* ===== HERO ===== */
+header {
+background:
+repeating-linear-gradient(90deg,
+rgba(230,57,70,0.55) 0 40px,
+rgba(230,57,70,0.65) 40px 80px),
+linear-gradient(160deg, #14213d 0%, #1d2f57 100%);
+background-blend-mode: multiply;
+min-height: 88vh;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+text-align: center;
+color: #fff;
+padding: 40px 20px;
+position: relative;
+}
+header::before {
+content: "";
+position: absolute;
+inset: 0;
+background: linear-gradient(rgba(10,18,40,0.35), rgba(10,18,40,0.65));
+}
+header > * { position: relative; z-index: 2; }
+.hero-ball {
+font-size: 4.5rem;
+display: inline-block;
+animation: pico 2.5s ease-in-out infinite;
+}
+@keyframes pico {
+0%, 100% { transform: rotate(-12deg) translateY(0); }
+50% { transform: rotate(12deg) translateY(-18px); }
+}
+header h1 {
+font-size: 3.6rem;
+letter-spacing: 2px;
+margin: 15px 0 5px;
+text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+header h1 span { color: #fca311; }
+header .sub1 { font-size: 1.35rem; font-style: italic; color: #ffd9a0; margin-bottom: 8px; }
+header p { font-size: 1.05rem; margin: 12px 0 35px; max-width: 640px; color: #dbe4f0; line-height: 1.6; }
+.badge {
+display: inline-block;
+background: rgba(252,163,17,0.15);
+border: 1px solid rgba(252,163,17,0.5);
+color: #fca311;
+padding: 6px 18px;
+border-radius: 30px;
+margin-bottom: 18px;
+font-size: 0.95rem;
+font-weight: 600;
+}
+.btn {
+background: #fca311;
+color: #14213d;
+padding: 14px 42px;
+border-radius: 40px;
+text-decoration: none;
+font-weight: bold;
+font-size: 1.05rem;
+transition: transform .2s, box-shadow .2s;
+display: inline-block;
+}
+.btn:hover { transform: translateY(-3px); box-shadow: 0 8px 22px rgba(252,163,17,0.4); }
+
+/* ===== STATS ===== */
+.stats {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+gap: 20px;
+max-width: 950px;
+margin: -55px auto 0;
+position: relative;
+z-index: 3;
+padding: 0 25px 60px;
+}
+.stat {
+background: #fff;
+border-radius: 15px;
+padding: 25px 15px;
+text-align: center;
+box-shadow: 0 8px 22px rgba(20,33,61,0.18);
+border-bottom: 4px solid #e63946;
+}
+.stat .num { font-size: 1.9rem; font-weight: bold; color: #14213d; }
+.stat .label { color: #6b7a93; font-size: 0.92rem; margin-top: 5px; }
+
+/* ===== SECCIONES ===== */
+section { max-width: 1100px; margin: 0 auto; padding: 70px 25px; }
+h2 { text-align: center; font-size: 2.3rem; color: #14213d; margin-bottom: 10px; }
+.sub { text-align: center; color: #6b7a93; margin-bottom: 50px; font-size: 1.1rem; }
+
+/* Historia */
+.historia { background: #14213d; }
+.historia h2 { color: #fff; }
+.historia .sub { color: #9db2d4; }
+.timeline { position: relative; max-width: 720px; margin: 0 auto; padding-left: 35px; border-left: 3px solid #fca311; }
+.timeline .evento { margin-bottom: 35px; position: relative; }
+.timeline .evento::before {
+content: "🏉";
+position: absolute; left: -50px; top: 0; font-size: 1.2rem;
+background: #14213d;
+}
+.timeline .evento h3 { color: #fca311; margin-bottom: 6px; }
+.timeline .evento p { line-height: 1.65; color: #cfdcef; }
+
+/* Cards */
+.cards {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+gap: 25px;
+}
+.card {
+background: #fff;
+border-radius: 15px;
+padding: 30px;
+box-shadow: 0 4px 15px rgba(20,33,61,0.1);
+transition: transform .2s;
+border-top: 5px solid #e63946;
+}
+.card:hover { transform: translateY(-6px); }
+.card h3 { color: #14213d; margin-bottom: 12px; }
+.card .icon { font-size: 2.2rem; margin-bottom: 15px; }
+.card p { color: #55637a; line-height: 1.6; }
+.card ul { list-style: none; margin-top: 10px; }
+.card li { padding: 6px 0; border-bottom: 1px dashed #e3e8f0; color: #45536b; font-size: 0.95rem; }
+.card li::before { content: "🏉 "; }
+
+/* Posiciones */
+table {
+width: 100%;
+border-collapse: collapse;
+background: #fff;
+border-radius: 12px;
+overflow: hidden;
+box-shadow: 0 4px 15px rgba(20,33,61,0.1);
+}
+th { background: #14213d; color: #fff; padding: 16px; text-align: left; }
+td { padding: 14px 16px; border-bottom: 1px solid #e9edf4; }
+tr:hover td { background: #fdf3e3; }
+td b { color: #e63946; }
+
+/* Formación */
+.formacion {
+background: linear-gradient(180deg, #eef2f9, #fff);
+}
+.etapas {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+gap: 20px;
+}
+.etapa {
+background: #fff;
+border: 2px solid #e3e8f0;
+border-radius: 15px;
+padding: 25px;
+text-align: center;
+transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+.etapa:hover { transform: translateY(-5px); border-color: #fca311; box-shadow: 0 8px 20px rgba(20,33,61,0.12); }
+.etapa .icon { font-size: 2.4rem; margin-bottom: 10px; }
+.etapa h4 { color: #14213d; margin-bottom: 8px; }
+.etapa p { color: #5d6b82; font-size: 0.95rem; line-height: 1.5; }
+
+/* Valores */
+.valores { background: #e63946; }
+.valores h2 { color: #fff; }
+.valores .sub { color: #ffd9d9; }
+.valor {
+background: rgba(255,255,255,0.12);
+border: 1px solid rgba(255,255,255,0.25);
+border-radius: 15px;
+padding: 25px;
+text-align: center;
+color: #fff;
+transition: background .2s;
+}
+.valor:hover { background: rgba(255,255,255,0.2); }
+.valor .icon { font-size: 2rem; margin-bottom: 10px; }
+.valor h4 { color: #ffe8b3; margin-bottom: 8px; }
+.valor p { font-size: 0.95rem; line-height: 1.5; }
+
+/* Quiz */
+.quiz-box {
+background: #fff;
+border-radius: 15px;
+padding: 40px;
+text-align: center;
+box-shadow: 0 4px 20px rgba(20,33,61,0.12);
+max-width: 600px;
+margin: 0 auto;
+}
+.quiz-box h3 { margin-bottom: 15px; color: #14213d; }
+.opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+.opciones button {
+padding: 14px;
+border: 2px solid #14213d;
+background: #fff;
+color: #14213d;
+border-radius: 10px;
+font-size: 1rem;
+cursor: pointer;
+transition: all .2s;
+font-weight: 600;
+}
+.opciones button:hover { background: #eef2f9; }
+.opciones button.correcta { background: #2a9d5c; color: #fff; border-color: #2a9d5c; }
+.opciones button.incorrecta { background: #d64545; color: #fff; border-color: #d64545; }
+#feedback { margin-top: 18px; font-size: 1.1rem; font-weight: bold; min-height: 25px; }
+
+/* Frase */
+.frase {
+text-align: center;
+font-size: 1.4rem;
+font-style: italic;
+color: #14213d;
+max-width: 700px;
+margin: 0 auto;
+padding: 50px 25px;
+}
+.frase b { color: #e63946; }
+
+/* Footer */
+footer {
+background: #0d1526;
+color: #9db2d4;
+text-align: center;
+padding: 45px 20px;
+}
+footer .redes { font-size: 1.8rem; margin-bottom: 15px; }
+footer span { cursor: pointer; margin: 0 10px; transition: transform .2s; display: inline-block; }
+footer span:hover { transform: scale(1.3); }
+footer strong { color: #fca311; }
+footer .cancha { font-size: 1.6rem; letter-spacing: 4px; margin-bottom: 12px; }
+
+@media (max-width: 750px) {
+nav { flex-direction: column; gap: 12px; }
+nav ul { gap: 14px; flex-wrap: wrap; justify-content: center; }
+header h1 { font-size: 2.3rem; }
+.opciones { grid-template-columns: 1fr; }
+}
+</style>
+
+</head> <body> <nav> <div class="logo">🏉 Nata<span>Gym</span> RC</div> <ul> <li><a href="#inicio">Inicio</a></li> <li><a href="#historia">Historia</a></li> <li><a href="#rugby">El Rugby</a></li> <li><a href="#posiciones">Posiciones</a></li> <li><a href="#formacion">Inferiores</a></li> <li><a href="#quiz">Quiz</a></li> </ul> </nav> <header id="inicio"> <div class="hero-ball">🏉</div> <div class="badge">📍 San Miguel de Tucumán · Miembro de la URT</div> <h1>CLUB NATACIÓN <span>&</span> GIMNASIA</h1> <p class="sub1">"El rugby del barrio, con más de 80 años de historia"</p> <p>Uno de los clubes fundadores del rugby tucumano. Pasión, garra y hermandad en cada scrum. Formando jugadores y personas desde 1940.</p> <a href="#historia" class="btn">Conocé la historia ⬇</a> </header> <div class="stats"> <div class="stat"><div class="num">1940</div><div class="label">Fundación del club</div></div> <div class="stat"><div class="num">1944</div><div class="label">Fundador de la URT</div></div> <div class="stat"><div class="num">15</div><div class="label">Jugadores por equipo</div></div> <div class="stat"><div class="num">100%</div><div class="label">Pasión tucumana</div></div> </div> <section class="historia" id="historia"> <h2>📜 Historia</h2> <p class="sub">Un clásico del rugby tucumano</p> <div class="timeline"> <div class="evento"> <h3>1940 — Nace el club</h3> <p>Se funda en San Miguel de Tucumán el Club Natación y Gimnasia, una institución que con los años se volvería un símbolo del deporte de la ciudad.</p> </div> <div class="evento"> <h3>1944 — El rugby se organiza</h3> <p>Nace la Unión de Rugby de Tucumán (URT) y Nata está entre los clubes fundadores, junto a los pioneros del rugby en la provincia.</p> </div> <div class="evento"> <h3>Décadas de crecimiento</h3> <p>El club consolida su plantel superior, desarrolla las divisiones juveniles e infantiles y se transforma en una cantera de jugadores para el rugby tucumano.</p> </div> <div class="evento"> <h3>El "Nata" de hoy</h3> <p>El club compite en los torneos de la URT y en el Torneo Regional del Norte, manteniendo viva la tradición: rugby, amigos y familia en cada fin de semana.</p> </div> </div> </section> <section id="rugby"> <h2>🏉 El Rugby en Nata</h2> <p class="sub">Un club, una familia, un equipo</p> <div class="cards"> <div class="card"> <div class="icon">💪</div> <h3>Plantel Superior</h3> <p>El XV titular que defiende los colores cada fin de semana en los torneos de la Unión de Rugby de Tucumán y del Regional del Norte.</p> <ul> <li>Torneo Anual URT</li> <li>Torneo Regional del Norte</li> <li>Torneos de seven y nocturnos</li> </ul> </div> <div class="card"> <div class="icon">🧒</div> <h3>Formativo e Inferiores</h3> <p>Desde los más chiquitos hasta M19: la cantera del club, donde se aprende el juego y los valores del rugby.</p> <ul> <li>Escuelas infantiles</li> <li>Divisiones juveniles</li> <li>M19 rumbo al plantel superior</li> </ul> </div> <div class="card"> <div class="icon">🤝</div> <h3>Vida de Club</h3> <p>El "Nata" es mucho más que los 80 minutos: tercer tiempo, asados, amigos y una comunidad que se acompaña toda la vida.</p> <ul> <li>Tercer tiempo y vida social</li> <li>Otras disciplinas del club</li> <li>Eventos y actividades familiares</li> </ul> </div> </div> </section> <section id="posiciones"> <h2>👥 Las 15 Posiciones</h2> <p class="sub">Cada número, un rol único en la cancha</p> <table> <tr><th>Número</th><th>Posición</th><th>Función</th></tr> <tr><td><b>1-3</b></td><td>Pilares (Props)</td><td>La fuerza del scrum, sostienen la melé</td></tr> <tr><td><b>2</b></td><td>Hooker</td><td>Talanca, gana el balón en el scrum y lanza en los lineouts</td></tr> <tr><td><b>4-5</b></td><td>Segundas Líneas</td><td>Los más altos, dominan los lineouts y empujan en la melé</td></tr> <tr><td><b>6-7</b></td><td>Alas de Melé (Flankers)</td><td>Los guerreros: tacklean, roban pelotas, corren sin parar</td></tr> <tr><td><b>8</b></td><td>Número 8</td><td>Potencia y control desde el fondo del scrum</td></tr> <tr><td><b>9</b></td><td>Medio Scrum</td><td>El enlace, conecta forwards y backs</td></tr> <tr><td><b>10</b></td><td>Apertura (Fly-half)</td><td>El cerebro, maneja los tiempos y patea</td></tr> <tr><td><b>12-13</b></td><td>Centros</td><td>Fuerza y técnica, rompen defensas</td></tr> <tr><td><b>11 y 14</b></td><td>Wings</td><td>Los más rápidos, definen por los costados</td></tr> <tr><td><b>15</b></td><td>Fullback</td><td>Última línea de defensa, seguro y con buen pie</td></tr> </table> </section> <section class="formacion" id="formacion"> <h2>🌱 Formación de Jugadores</h2> <p class="sub">El camino del rugbier en Nata</p> <div class="etapas"> <div class="etapa"> <div class="icon">🎈</div> <h4>Iniciación</h4> <p>Los más chicos descubren el juego con pelotas blandas, juegos y mucha diversión.</p> </div> <div class="etapa"> <div class="icon">⚡</div> <h4>Infantiles</h4> <p>Se aprenden las bases: pase, tackle seguro, scrum y lineout, con torneos cada fin de semana.</p> </div> <div class="etapa"> <div class="icon">🔥</div> <h4>Juveniles</h4> <p>Competencia en M15, M17 y M19. Físico, técnica y cabeza de rugby.</p> </div> <div class="etapa"> <div class="icon">🏆</div> <h4>Superior</h4> <p>El objetivo de todo pibe del club: defender la camiseta en Primera.</p> </div> </div> </section> <section class="valores" id="valores"> <h2>💚 Los Valores del Rugby</h2> <p class="sub">Lo que nos hace rugbiers dentro y fuera de la cancha</p> <div class="cards"> <div class="valor"> <div class="icon">🤝</div> <h4>Camaradería</h4> <p>17 compañeros en la cancha (los 15 y el banco) y un club entero detrás.</p> </div> <div class="valor"> <div class="icon">⚖️</div> <h4>Respeto</h4> <p>Al árbitro, al rival, a las reglas. El rugby se juega fuerte y se respeta siempre.</p> </div> <div class="valor"> <div class="icon">🔥</div> <h4>Pasión</h4> <p>La camiseta de Nata se defiende con el corazón, cada scrum, cada tackle.</p> </div> <div class="valor"> <div class="icon">🧠</div> <h4>Disciplina</h4> <p>Entrenamiento, humildad y mejora constante, dentro y fuera de la cancha.</p> </div> </div> </section> <p class="frase">"En el rugby no hay rivales: hay <b>adversarios</b> en los 80 minutos y <b>amigos</b> en el tercer tiempo."</p> <section id="quiz"> <h2>🎮 ¿Cuánto Sabés de Rugby?</h2> <p class="sub">Probá tus conocimientos</p> <div class="quiz-box"> <h3 id="pregunta">Cargando pregunta...</h3> <div class="opciones" id="opciones"></div> <div id="feedback"></div> <div id="score" style="margin-top:10px; color:#6b7a93;"></div> </div> </section> <footer> <div class="cancha">🏉 🏉 🏉</div> <p><strong>Club Natación y Gimnasia</strong> — Rugby · San Miguel de Tucumán 🇦🇷</p> <p style="margin-top:10px; font-size:0.9rem;">Miembro de la Unión de Rugby de Tucumán (URT)</p> <div class="redes" style="margin-top:20px;"> <span>📘</span><span>📸</span><span>▶️</span><span>🐦</span> </div> <p style="margin-top:10px; font-size:0.85rem;">Hecho con ❤️ por y para la familia del "Nata"</p> </footer> <script> const preguntas = [ { p: "¿Cuántos jugadores tiene un equipo de rugby en cancha?", opciones: ["11", "13", "15", "17"], correcta: 2 }, { p: "¿Cuánto vale un try?", opciones: ["3 puntos", "5 puntos", "7 puntos", "2 puntos"], correcta: 1 }, { p: "¿En qué año se fundó el club?", opciones: ["1920", "1935", "1940", "1952"], correcta: 2 }, { p: "¿De qué unión es miembro el club?", opciones: ["URBA", "URT", "URR", "USAR"], correcta: 1 }, { p: "¿Cómo se llama la formación de 8 jugadores que empuja?", opciones: ["Lineout", "Ruck", "Maul", "Scrum"], correcta: 3 }, { p: "¿Qué se hace cuando el balón sale por el costado?", opciones: ["Scrum", "Lineout", "Drop", "Tackle"], correcta: 1 }, { p: "¿Cuántos puntos vale un penal o drop?", opciones: ["2", "3", "4", "5"], correcta: 1 }, { p: "¿Cómo se llama el momento social después del partido?", opciones: ["Tercer tiempo", "Entretiempo", "After", "Pregame"], correcta: 0 } ]; let actual = 0, puntaje = 0; function mostrarPregunta() { const q = preguntas[actual]; document.getElementById("pregunta").textContent = `(${actual + 1}/${preguntas.length}) ${q.p}`; const cont = document.getElementById("opciones"); cont.innerHTML = ""; document.getElementById("feedback").textContent = ""; q.opciones.forEach((op, i) => { const btn = document.createElement("button"); btn.textContent = op; btn.onclick = () => responder(i, btn); cont.appendChild(btn); }); } function responder(i, btn) { const q = preguntas[actual]; const botones = document.querySelectorAll("#opciones button"); botones.forEach(b => b.disabled = true); if (i === q.correcta) { btn.classList.add("correcta"); puntaje++; document.getElementById("feedback").textContent = "✅ ¡Correcto!"; document.getElementById("feedback").style.color = "#2a9d5c"; } else { btn.classList.add("incorrecta"); botones[q.correcta].classList.add("correcta"); document.getElementById("feedback").textContent = "❌ La respuesta era: " + q.opciones[q.correcta]; document.getElementById("feedback").style.color = "#d64545"; } document.getElementById("score").textContent = `Puntaje: ${puntaje}/${preguntas.length}`; setTimeout(() => { actual++; if (actual < preguntas.length) mostrarPregunta(); else finalizar(); }, 1600); } function finalizar() { const msg = puntaje === preguntas.length ? "🏆 ¡Perfecto! Sos un verdadero rugbier" : puntaje >= 5 ? "👏 ¡Muy bien! Casi perfecto" : "💪 A entrenar, como en Nata: con ganas"; document.getElementById("pregunta").textContent = "¡Quiz terminado!"; document.getElementById("opciones").innerHTML = ""; document.getElementById("feedback").innerHTML = `${msg}<br><br>Tu puntaje final: <b>${puntaje}/${preguntas.length}</b>`; document.getElementById("feedback").style.color = "#14213d"; const btn = document.createElement("button"); btn.textContent = "🔄 Jugar de nuevo"; btn.style.cssText = "padding:12px 30px;border-radius:30px;border:none;background:#e63946;color:#fff;font-weight:bold;cursor:pointer;font-size:1rem;margin-top:15px;"; btn.onclick = () => { actual = 0; puntaje = 0; mostrarPregunta(); }; document.getElementById("opciones").appendChild(btn); } mostrarPregunta(); </script> </body> </html>
